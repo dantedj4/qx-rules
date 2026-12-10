@@ -1,0 +1,14 @@
+# Quantumult X 自控分流规则
+# 仓库: https://github.com/dantedj4/qx-rules
+# 用法: QX [filter_remote] 引用
+#       https://raw.githubusercontent.com/dantedj4/qx-rules/main/filter.list
+# 来源: 墨鱼 WeiboAds.conf 自带的分流行。那几行是 Surge 语法，QX 的 rewrite_remote
+#       只解析重写规则和 hostname，不吃 host 行，所以必须单独放到分流里才生效。
+# 更新: 2026-12-11
+
+# 微博国内版：SDK 配置接口必须直连，否则开屏去广告拿不到响应
+host, sdkapp.uve.weibo.com, direct
+# 微博广告策略下发
+host, adstrategy.biz.weibo.com, reject
+# 微博国际版开屏
+host-suffix, api.touch-moblie.com, reject
